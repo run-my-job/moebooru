@@ -6,7 +6,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     services:
       postgres:
@@ -25,32 +25,32 @@ jobs:
         ports: ['11211:11211']
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Install additional packages
-      run: |
-        sudo apt-get update
-        sudo apt-get install imagemagick
+      - name: Install additional packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install imagemagick
 
-    - uses: actions/setup-node@v4
-      with:
-        cache: npm
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
 
-    - run: npm install
+      - run: npm install
 
-    - uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: 3.3
-        bundler-cache: true
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3
+          bundler-cache: true
 
-    - name: Setup environment
-      run: ./script/gh-action-prepare
+      - name: Setup environment
+        run: ./script/gh-action-prepare
 
-    - name: Lint assets
-      run: npm run lint
+      - name: Lint assets
+        run: npm run lint
 
-    - name: Build assets
-      run: bundle exec rails assets:precompile
+      - name: Build assets
+        run: bundle exec rails assets:precompile
 
-    - name: Run test
-      run: bundle exec rails test
+      - name: Run test
+        run: bundle exec rails test
